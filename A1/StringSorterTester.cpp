@@ -43,9 +43,14 @@ private:
         }
     }
 
-    bool _lessStr(std::string l, std::string r) {
+    bool _lessStr(std::string& a, std::string& b) {
+        size_t n = std::min(a.size(), b.size());
+        for (size_t i = 0; i < n; ++i) {
+            ++_cnt;
+            if (a[i] != b[i]) return a[i] < b[i];
+        }
         ++_cnt;
-        return l < r;
+        return a.size() < b.size();
     }
 
     void test(std::vector<std::vector<double>>& time, std::vector<std::vector<double>>& comp, std::vector<std::vector<std::string>>& sgArr, size_t idx) {
@@ -54,10 +59,12 @@ private:
         for (auto& exp : sgArr) {
             _cnt = 0;
             auto start = std::chrono::high_resolution_clock::now();
-            _sortFunc(exp, _lessStr);
+            _sortFunc(exp, [this](std::string l, std::string r) {
+                return this->_lessStr(l, r);
+            });
             auto end = std::chrono::high_resolution_clock::now();
             time[idx][i] = std::chrono::duration<double>(end - start).count();
-            comp[idx][i] = std::static_cast<double>(_cnt);
+            comp[idx][i] = static_cast<double>(_cnt);
             ++i;
         }
     }
