@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(a1_set9)
+set(CMAKE_CXX_STANDARD 20)
+find_package(Matplot++ CONFIG REQUIRED)
+add_executable(a1_set9 main.cpp)
+target_link_libraries(a1_set9 PRIVATE Matplot++::matplot)
